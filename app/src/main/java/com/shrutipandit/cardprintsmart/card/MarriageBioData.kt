@@ -1,3 +1,4 @@
+
 package com.shrutipandit.cardprintsmart.card
 
 import android.content.Context
@@ -6,6 +7,8 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.pdf.PdfDocument
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import com.shrutipandit.cardprintsmart.R
 import java.io.ByteArrayOutputStream
@@ -19,6 +22,7 @@ class MarriageBioData : ViewModel() {
         this.data = data
     }
 
+    @RequiresApi(Build.VERSION_CODES.KITKAT)
     fun generatePdf(context: Context): ByteArray {
         val myPdfDocument = PdfDocument()
         val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
@@ -213,3 +217,4 @@ class MarriageBioData : ViewModel() {
 
 
 }
+
